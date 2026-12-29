@@ -143,8 +143,9 @@
     const fracPart = dotIdx === -1 ? '' : cleaned.slice(dotIdx + 1);
 
     if (opts.system === 'roman') {
-      const intOut = strToRoman(intPart);
-      return fracPart ? `${intOut}.${strToRoman(fracPart)}` : intOut;
+      // Only convert integers to Roman numerals (avoid ambiguous decimals like 0.1 / 0.01 -> N.I)
+      if (fracPart) return raw;
+      return strToRoman(intPart);
     }
 
     const sys = resolveCJKSystem(opts);

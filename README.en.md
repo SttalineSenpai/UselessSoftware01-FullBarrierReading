@@ -2,17 +2,17 @@
 
 [中文](README.md) | [日本語](README.ja.md) | **English**
 
-> Browsing the web has become far too convenient. It's time to introduce **Anti-Accessibility**.
+> Browsing the web has become far too easy. Time to add a little friction.
 
-A 100% offline Chrome / Edge (Manifest V3) browser extension featuring **Chinese, Japanese, and English** torture modes. Supports Ajax / SPA dynamic content, Shadow DOM, and iframes with time-sliced 60fps rendering and automatic overflow shrink.
+An offline Chrome / Edge browser extension with **Chinese, Japanese, and English** modes that transforms visible text on webpages in real time.
 
 ---
 
 ## Language Modes
 
 ### English Mode
-* **IPA Transcription**: Converts every English word into the International Phonetic Alphabet.
-* **Roman Numerals**: Replaces all Arabic numerals with Roman numerals.
+* **English to IPA**: Converts English words into the International Phonetic Alphabet.
+* **Integers to Roman Numerals**: Converts integers into Roman numerals (decimals are left untouched).
 
 ```text
 Before: Welcome to GitHub! Windows 11, Linux 2026, 42 stars.
@@ -31,8 +31,8 @@ After:  lì jí dēng lù /ˌbɪliˈbɪli/，bō fàng liàng 壹拾貳點伍wà
 
 ### Japanese Mode (日本語)
 * **Japanese Numerals** (Formal Daiji `壱弐参` or standard Kanji `一二三`)
-* **Full Katakana** (Converts all Hiragana to Katakana)
-* **English to Katakana** (Wasei-style Katakana transcription)
+* **Hiragana to Katakana, preserving Kanji**
+* **English to Katakana** (Japanese-style phonetic transcription)
 
 ```text
 Before: こんにちは！気温は 24.5 度です。GitHub Settings から Download (2026年12月29日)
@@ -49,6 +49,16 @@ After:  コンニチハ！気温ハ 弐拾四・五 度デス。ギットハブ 
 4. Click the extension icon in the toolbar to switch language modes.
 
 You can also open `demo.html` directly in your browser to preview all three modes without installing.
+
+---
+
+## Permissions & Privacy
+
+When loading the extension, the browser will ask for permission to *Read and change your data on all websites*:
+
+* **Why it's needed**: The extension directly modifies visible text nodes on whichever webpage you visit.
+* **100% local & offline**: All transformations run locally inside your browser. It makes zero network requests and never collects, stores, or transmits any browsing data.
+* **One-click pause**: Use the top-right switch to disable globally, the bottom-left pause icon (`⏸`) to pause only the current site, or the code icon (`</>`) to skip code blocks.
 
 ---
 
