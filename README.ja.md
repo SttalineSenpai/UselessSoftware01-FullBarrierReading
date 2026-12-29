@@ -49,3 +49,10 @@
 4. ツールバーのアイコンから言語モードを切り替えてお楽しみください。
 
 インストールせずに試したい場合は、`demo.html` をそのままブラウザで開いてください。
+
+---
+
+## クレジット・ライセンス
+
+* 中国語ピンイン変換に [pinyin-pro](https://github.com/zh-lx/pinyin-pro)（MIT License）をオフライン同梱しています。
+* ライセンス：[MIT License](LICENSE) ／ 変更履歴：[CHANGELOG.md](CHANGELOG.md)

@@ -49,3 +49,10 @@
 4. 点击浏览器右上角扩展图标，切换语言模式即可。
 
 也可以直接用浏览器打开仓库内的 `demo.html` 免安装体验。
+
+---
+
+## 致谢与协议
+
+* 中文拼音引擎采用开源项目 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)（MIT License），已离线打包于 `vendor/pinyin-pro.js`。
+* 本项目采用 [MIT License](LICENSE) 开源协议；版本记录见 [CHANGELOG.md](CHANGELOG.md)。

@@ -49,3 +49,10 @@ After:  コンニチハ！気温ハ 弐拾四・五 度デス。ギットハブ 
 4. Click the extension icon in the toolbar to switch language modes.
 
 You can also open `demo.html` directly in your browser to preview all three modes without installing.
+
+---
+
+## Credits & License
+
+* Offline Chinese Pinyin conversion is powered by [pinyin-pro](https://github.com/zh-lx/pinyin-pro) (MIT License).
+* Licensed under the [MIT License](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for release notes.
