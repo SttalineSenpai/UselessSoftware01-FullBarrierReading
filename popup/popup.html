@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全障碍阅读</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">障</span>
+        <span class="title">全障碍阅读</span>
+      </div>
+      <label class="switch" title="總開關">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="lang-tabs" role="tablist">
+      <button class="lang-tab" data-lang="zh">中文</button>
+      <button class="lang-tab" data-lang="ja">日本語</button>
+      <button class="lang-tab" data-lang="en">EN</button>
+    </div>
+
+    <div class="panel" id="controls">
+      <!-- 中文模式 -->
+      <div class="lang-group" data-group="zh">
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">壹</span>
+            <span class="label">大寫數字</span>
+          </div>
+          <div class="row-right">
+            <button class="mini-btn" id="zhNumModeBtn" title="切換讀數／逐位">讀數</button>
+            <button class="mini-btn" id="zhTradBtn" title="切換繁／簡大寫">繁</button>
+            <label class="switch">
+              <input type="checkbox" id="zhNumerals" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">拼</span>
+            <span class="label">漢字拼音</span>
+          </div>
+          <div class="row-right">
+            <button class="mini-btn" id="zhPinyinTightBtn" title="切換空格／連拼">空格</button>
+            <label class="switch">
+              <input type="checkbox" id="zhPinyin" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">他</span>
+            <span class="label">其他文字</span>
+          </div>
+          <div class="row-right">
+            <button class="mini-btn" id="zhOtherModeBtn" title="切換英文音標／片假名">音標</button>
+            <label class="switch">
+              <input type="checkbox" id="zhOtherText" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日語模式 -->
+      <div class="lang-group" data-group="ja">
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">壱</span>
+            <span class="label">日本数字</span>
+          </div>
+          <div class="row-right">
+            <button class="mini-btn" id="jaNumStyleBtn" title="切換大字／漢数字">大字</button>
+            <label class="switch">
+              <input type="checkbox" id="jaNumerals" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">ア</span>
+            <span class="label">片仮名化</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="jaKatakana" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">En</span>
+            <span class="label">英語片仮名</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="jaEnglishKatakana" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 英語模式 -->
+      <div class="lang-group" data-group="en">
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">ə</span>
+            <span class="label">IPA</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enIPA" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <span class="icon-tag">Ⅹ</span>
+            <span class="label">Roman</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enRoman" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <svg class="muted-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <input type="range" id="intensity" min="10" max="100" step="5" value="100" />
+        <span class="pct" id="intensityValue">100%</span>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-actions">
+        <button class="icon-btn" id="codeBtn" title="略過程式碼區塊">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </button>
+        <button class="icon-btn" id="siteToggle" title="暫停目前網站">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+      </div>
+      <span class="counter" id="statsText" title="本頁已替換節點數">—</span>
+    </footer>
+  </div>
+
+  <script src="../src/shared.js"></script>
+  <script src="../src/numerals.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

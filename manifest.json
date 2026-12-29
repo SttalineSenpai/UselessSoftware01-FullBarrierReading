@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "全障碍阅读",
+  "short_name": "全障碍阅读",
+  "version": "1.0.0",
+  "description": "反無障礙設計：阿拉伯數字轉財務大寫、全漢字轉帶聲調拼音、英文轉國際音標（IPA），讓上網不再那麼容易。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "全障碍阅读",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "vendor/pinyin-pro.js",
+        "src/shared.js",
+        "src/numerals.js",
+        "src/pinyin.js",
+        "src/ipa.js",
+        "src/katakana.js",
+        "src/content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

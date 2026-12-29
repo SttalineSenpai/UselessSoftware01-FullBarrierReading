@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 264px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #141519;
+  color: #eef0f4;
+  font-size: 13px;
+  user-select: none;
+}
+
+.app {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #e12d48, #f97316);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.lang-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  background: #1b1d24;
+  border: 1px solid #252832;
+  border-radius: 9px;
+}
+
+.lang-tab {
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: #8f98ab;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-tab:hover {
+  color: #e5e7eb;
+}
+
+.lang-tab.active {
+  background: linear-gradient(135deg, #e12d48, #f97316);
+  color: #fff;
+}
+
+.lang-group {
+  display: none;
+  flex-direction: column;
+}
+
+.lang-group.active {
+  display: flex;
+}
+
+.panel {
+  background: #1a1c22;
+  border: 1px solid #252832;
+  border-radius: 10px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel.disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.row {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.row + .row {
+  border-top: 1px solid #232630;
+}
+
+.row-left,
+.row-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.icon-tag {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #242834;
+  color: #b4bccb;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #e6e9f0;
+}
+
+.mini-btn {
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid #2e3342;
+  background: #222632;
+  color: #b8c0d0;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  border-color: #4b5568;
+  color: #fff;
+}
+
+.mini-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slider-row {
+  border-top: 1px solid #232630;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.muted-icon {
+  color: #8b93a6;
+  flex-shrink: 0;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: #f97316;
+  cursor: pointer;
+  height: 4px;
+}
+
+.pct {
+  width: 34px;
+  text-align: right;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: #cbd2df;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #2e3342;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.16s ease;
+}
+
+.switch input:checked + .slider {
+  background: linear-gradient(135deg, #e12d48, #f97316);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(15px);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 28px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid #262a35;
+  background: #1a1c22;
+  color: #7e879a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.icon-btn:hover {
+  border-color: #3d4456;
+  color: #e5e7eb;
+}
+
+.icon-btn.active {
+  border-color: rgba(249, 115, 22, 0.5);
+  background: rgba(249, 115, 22, 0.14);
+  color: #fdba74;
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.counter {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: #8b93a6;
+}

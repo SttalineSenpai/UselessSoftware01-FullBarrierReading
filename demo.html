@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全障碍阅读 — 三國語言測試頁</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #0f1117;
+      color: #e5e7eb;
+      max-width: 820px;
+      margin: 32px auto;
+      padding: 0 20px 60px;
+      line-height: 1.7;
+    }
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      background: #1a1d27;
+      border: 1px solid #2d3345;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .toolbar button {
+      border: 1px solid #394156;
+      background: #242938;
+      color: #f3f4f6;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .toolbar button:hover { background: #31384c; }
+    .card {
+      background: #161922;
+      border: 1px solid #262b3a;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    h2 { font-size: 15px; color: #fdba74; margin-bottom: 8px; }
+    .meta { color: #9ca3af; font-size: 13px; }
+    .price { font-size: 20px; font-weight: 700; color: #f87171; }
+    code { background: #232837; padding: 2px 6px; border-radius: 4px; color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="toolbar" data-hardmode-ignore="true">
+    <button onclick="setMode({ enabled: false })">恢復正常</button>
+    <button onclick="setMode({ enabled: true, lang: 'zh' })">中文模式</button>
+    <button onclick="setMode({ enabled: true, lang: 'ja' })">日本語モード</button>
+    <button onclick="setMode({ enabled: true, lang: 'en' })">English Mode</button>
+  </div>
+
+  <h1>全障碍阅读</h1>
+  <p class="meta">2026-12-29 20:18:25 ｜ 1,234,567 views ｜ v2.14.3</p>
+
+  <div class="card">
+    <h2>中文測試</h2>
+    <p>立即登录 Bilibili，播放量突破 12.5万！一键三连支持 UP 主，VIP 仅需 ¥1999.90！</p>
+  </div>
+
+  <div class="card">
+    <h2>日本語テスト</h2>
+    <p>こんにちは！ありがとうございます。今日の天気は晴れ、気温は 24.5 度です。GitHub Settings から Download してください（2026年12月29日）。</p>
+  </div>
+
+  <div class="card">
+    <h2>English Test</h2>
+    <p>Welcome to GitHub! Click Download to install Windows 11 or Linux 2026. Server IP: 192.168.1.1, Price: $1999.90, 42 stars.</p>
+    <p><code>const port = 8080; // ignored code block</code></p>
+  </div>
+
+  <script src="vendor/pinyin-pro.js"></script>
+  <script src="src/shared.js"></script>
+  <script src="src/numerals.js"></script>
+  <script src="src/pinyin.js"></script>
+  <script src="src/ipa.js"></script>
+  <script src="src/katakana.js"></script>
+  <script src="src/content.js"></script>
+  <script>
+    function setMode(opts) {
+      window.HardmodeEngine.applySettings({ intensity: 100, ...opts });
+    }
+  </script>
+</body>
+</html>
